@@ -1,0 +1,37 @@
+# Command record reconstructed from the conversation and run logs. Verify against the original shell history.
+# From the course-copy root:
+sha256sum -c SHA256SUMS.txt
+cd 02_partA
+tar -xJf exp2_spi1.tar.xz
+cd exp2_spi1
+sha1sum -c --quiet SHASUMS
+cd ../../McPAT-Utils
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_astar_0 --mcpat mcpat_report --outfile ../results/partA/astar.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_bzip2_0 --mcpat mcpat_report --outfile ../results/partA/bzip2.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_gcc_0 --mcpat mcpat_report --outfile ../results/partA/gcc.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_gobmk_0 --mcpat mcpat_report --outfile ../results/partA/gobmk.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_h264ref_0 --mcpat mcpat_report --outfile ../results/partA/h264ref.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_hmmer_0 --mcpat mcpat_report --outfile ../results/partA/hmmer.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_libquantum_0 --mcpat mcpat_report --outfile ../results/partA/libquantum.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_mcf_0 --mcpat mcpat_report --outfile ../results/partA/mcf.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_omnetpp_0 --mcpat mcpat_report --outfile ../results/partA/omnetpp.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_perlbench_0 --mcpat mcpat_report --outfile ../results/partA/perlbench.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_sjeng_0 --mcpat mcpat_report --outfile ../results/partA/sjeng.tsv
+perl -I . gather.pl --config ../02_partA/gather_exp2_spi1.conf --root ../02_partA/exp2_spi1/exp2_spi1_xalan_0 --mcpat mcpat_report --outfile ../results/partA/xalan.tsv
+# From the LLBP checkout, after installing build dependencies and adding -include cstdint to CMAKE_CXX_FLAGS:
+cmake -S . -B build
+cmake --build build -j 4
+./build/predictor -b llbp-timing -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 11000000 2>&1 | tee ../logs/partB/nodeapp-llbp-timing-w5M-n11M.log
+./build/predictor -b llbp -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 10000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-llbp-w10M-n9M.log
+./build/predictor -b llbp -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 1000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-llbp-w1M-n9M.log
+./build/predictor -b llbp -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 11000000 2>&1 | tee ../logs/partB/nodeapp-llbp-w5M-n11M.log
+./build/predictor -b llbp -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-llbp-w5M-n9M.log
+./build/predictor -b tage512kscl -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 11000000 2>&1 | tee ../logs/partB/nodeapp-tage512kscl-w5M-n11M.log
+./build/predictor -b tage64kscl -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 10000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-tage64kscl-w10M-n9M.log
+./build/predictor -b tage64kscl -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 1000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-tage64kscl-w1M-n9M.log
+./build/predictor -b tage64kscl -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 11000000 2>&1 | tee ../logs/partB/nodeapp-tage64kscl-w5M-n11M.log
+./build/predictor -b tage64kscl -i ../03_partB/nodeapp-nodeapp-small.champsim.trace.gz -w 5000000 -n 9000000 2>&1 | tee ../logs/partB/nodeapp-tage64kscl-w5M-n9M.log
+./build/predictor -b llbp-timing -i ../03_partB/whiskey.426708.first150MB.champsim.trace.gz -w 10000000 -n 41000000 2>&1 | tee ../logs/partB/whiskey-llbp-timing-w10M-n41M.log
+./build/predictor -b llbp -i ../03_partB/whiskey.426708.first150MB.champsim.trace.gz -w 10000000 -n 41000000 2>&1 | tee ../logs/partB/whiskey-llbp-w10M-n41M.log
+./build/predictor -b tage512kscl -i ../03_partB/whiskey.426708.first150MB.champsim.trace.gz -w 10000000 -n 41000000 2>&1 | tee ../logs/partB/whiskey-tage512kscl-w10M-n41M.log
+./build/predictor -b tage64kscl -i ../03_partB/whiskey.426708.first150MB.champsim.trace.gz -w 10000000 -n 41000000 2>&1 | tee ../logs/partB/whiskey-tage64kscl-w10M-n41M.log
